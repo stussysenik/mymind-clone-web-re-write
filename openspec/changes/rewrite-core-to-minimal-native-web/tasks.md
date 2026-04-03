@@ -162,6 +162,7 @@ Ordered by dependency. Each task is independently verifiable. Tasks within the s
 - Pull-to-refresh triggers salience recalculation
 - Card tap → navigate to Card Detail (increments accessCount)
 - **Verify**: Grid shows cards in salience order (most recent/accessed top-left). Related cards cluster spatially. Hero cards span 2 columns. 6-12 cards visible per viewport.
+  Status: partially implemented as a SwiftUI masonry feed with salience ranking, semantic clustering, card-detail navigation, bundled review imagery, and scraped preview-image support; the Metal-backed renderer and pull-to-refresh affordance are still pending.
 
 ### T14: Build Add sheet with capture flow
 - `AddSheetView`: URL paste, note text, image picker

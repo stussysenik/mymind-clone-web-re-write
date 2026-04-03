@@ -22,7 +22,7 @@ Remaining:
 
 - real model asset integration
 - richer structured extraction
-- image-aware enrichment
+- local image persistence and model-backed image understanding
 
 ## Phase 3: Native Product Surface
 
@@ -33,6 +33,12 @@ Remaining:
 
 Status: partially in place
 
+What is already in place:
+
+- media-aware masonry feed with bundled review imagery and scraped preview URL support
+- card detail with access tracking, inline edits, and re-enrichment
+- local settings surface for model backend preference
+
 ## Phase 4: Native Automation
 
 - generated Xcode project
@@ -40,7 +46,7 @@ Status: partially in place
 - XCUITest smoke suite
 - Maestro smoke suite
 
-Status: being wired now
+Status: green on dedicated simulator
 
 ## Phase 5: Human Review Gate
 

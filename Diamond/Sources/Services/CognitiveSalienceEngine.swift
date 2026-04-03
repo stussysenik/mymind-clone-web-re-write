@@ -213,7 +213,7 @@ enum CognitiveSalienceEngine {
             guard heroCount < maxHeroes else { return entry }
             guard let card = cardMap[entry.cardID] else { return entry }
 
-            let hasImage = card.imagePath != nil
+            let hasImage = card.hasVisualMedia
 
             func makeHero(_ source: ScoredCard) -> ScoredCard {
                 ScoredCard(
@@ -221,7 +221,7 @@ enum CognitiveSalienceEngine {
                     salienceScore: source.salienceScore,
                     clusterID: source.clusterID,
                     sizeClass: .hero,
-                    contentHeight: source.contentHeight * 1.3
+                    contentHeight: source.contentHeight * 1.18
                 )
             }
 
@@ -254,11 +254,13 @@ enum CognitiveSalienceEngine {
     /// title length, and tag count. We compute an approximation that's good
     /// enough for layout — the Metal renderer handles pixel-perfect sizing.
     private static func estimateContentHeight(card: Card) -> Float {
-        let baseImageHeight: Float = 180.0
+        let baseImageHeight: Float = card.hasVisualMedia ? 178.0 : 122.0
         let titleHeight: Float = card.title != nil ? 40.0 : 0.0
+        let previewHeight: Float = card.displayPreviewText == nil ? 0.0 : (card.hasVisualMedia ? 34.0 : 52.0)
+        let metadataHeight: Float = 20.0
         let tagHeight: Float = card.tags.isEmpty ? 0.0 : Float(CardMetrics.tagPillHeight + CardMetrics.tagSectionTopPadding)
         let padding: Float = Float(CardMetrics.contentPadding * 2)
 
-        return baseImageHeight + titleHeight + tagHeight + padding
+        return baseImageHeight + titleHeight + previewHeight + metadataHeight + tagHeight + padding
     }
 }

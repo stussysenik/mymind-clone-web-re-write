@@ -62,7 +62,12 @@ enum DevelopmentSeedService {
                 url: URL(string: "https://example.com/designing-local-intelligence")!,
                 tags: ["swiftui", "on-device", "retrieval", "design-systems"],
                 summary: "A field guide for shipping local-first intelligence without degrading speed or clarity.",
-                imagePath: "seed/hero-local-intelligence",
+                imagePath: "bundle://seed-local-intelligence.png",
+                galleryPaths: [
+                    "bundle://seed-memory-atlas.png",
+                    "bundle://seed-quiet-search.png",
+                    "bundle://seed-material-grid.png"
+                ],
                 createdAt: now.addingTimeInterval(-60 * 35),
                 accessCount: 6
             ),
@@ -73,6 +78,7 @@ enum DevelopmentSeedService {
                 url: URL(string: "https://example.com/gemma-on-the-plane")!,
                 tags: ["gemma", "on-device", "core-ml", "offline"],
                 summary: "What it takes to make a local LLM feel dependable on constrained hardware.",
+                imagePath: "bundle://seed-gemma-flight.png",
                 createdAt: now.addingTimeInterval(-60 * 140),
                 accessCount: 3
             ),
@@ -83,6 +89,7 @@ enum DevelopmentSeedService {
                 url: URL(string: "https://example.com/color-systems-dense-grids")!,
                 tags: ["swiftui", "color", "density", "typography"],
                 summary: "How to keep visual density intentional rather than cramped.",
+                imagePath: "bundle://seed-color-density.png",
                 createdAt: now.addingTimeInterval(-60 * 260),
                 accessCount: 1
             ),
@@ -93,6 +100,7 @@ enum DevelopmentSeedService {
                 url: URL(string: "https://example.com/serendipity-without-cloud-search")!,
                 tags: ["serendipity", "retrieval", "offline", "clustering"],
                 summary: "A local-first path to discovery that still feels surprising.",
+                imagePath: "bundle://seed-serendipity-map.png",
                 createdAt: now.addingTimeInterval(-60 * 420),
                 accessCount: 2
             )
@@ -107,6 +115,7 @@ enum DevelopmentSeedService {
         tags: [String],
         summary: String,
         imagePath: String? = nil,
+        galleryPaths: [String] = [],
         createdAt: Date,
         accessCount: Int
     ) -> Card {
@@ -125,6 +134,8 @@ enum DevelopmentSeedService {
         metadata.embeddingProvider = "seed"
         metadata.embeddingModel = "seed"
         metadata.embeddingDimension = embedding.count
+        metadata.scrapedImageUrl = imagePath
+        metadata.images = galleryPaths.isEmpty ? nil : galleryPaths
 
         return Card(
             id: id,

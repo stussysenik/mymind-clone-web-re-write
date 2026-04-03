@@ -32,6 +32,9 @@ let package = Package(
             name: "Diamond",
             dependencies: ["SwiftSoup"],
             path: "Sources",
+            resources: [
+                .process("Resources")
+            ],
             swiftSettings: [
                 .enableExperimentalFeature("StrictConcurrency"),
                 .define("TESTING", .when(configuration: .debug))

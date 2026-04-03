@@ -70,6 +70,7 @@ actor OnDeviceEnrichmentService {
             tags: tags,
             embedding: embedding,
             imageURL: scrapedDocument?.imageURL,
+            imageURLs: scrapedDocument?.imageURLs ?? [],
             scrapedTitle: scrapedDocument?.title,
             scrapedDescription: scrapedDocument?.description
         )

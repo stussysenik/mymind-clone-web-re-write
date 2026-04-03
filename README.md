@@ -6,11 +6,12 @@ Local-first visual bookmarking for iPhone and iPad, rebuilt as a native SwiftUI 
 
 1. [Overview](#overview)
 2. [Current Status](#current-status)
-3. [Repository Layout](#repository-layout)
-4. [Getting Started](#getting-started)
-5. [Testing](#testing)
-6. [Documentation](#documentation)
-7. [Review Gates](#review-gates)
+3. [Current UI](#current-ui)
+4. [Repository Layout](#repository-layout)
+5. [Getting Started](#getting-started)
+6. [Testing](#testing)
+7. [Documentation](#documentation)
+8. [Review Gates](#review-gates)
 
 ## Overview
 
@@ -46,6 +47,7 @@ What is real today:
 - the app package can be compiled as a native target
 - a generated Xcode project and native smoke-test harness are included
 - deterministic seeded UI automation covers home, settings, and card-detail navigation
+- the home feed renders media-aware cards with bundled seed artwork, scraped preview URL support, and denser visual ranking than the earlier gradient-only placeholder feed
 
 What is still incomplete:
 
@@ -54,6 +56,12 @@ What is still incomplete:
 - no converted Gemma 4 model asset or tokenizer/runtime loop yet
 - Spaces, Discover, and Graph are still placeholder surfaces
 - Share Extension target is scaffold-only
+
+## Current UI
+
+Home feed on the dedicated automation simulator after the latest media-density pass:
+
+![Diamond home feed](docs/screenshots/home-iphone-16-pro.png)
 
 ## Repository Layout
 

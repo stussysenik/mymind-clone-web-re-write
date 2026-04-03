@@ -39,11 +39,13 @@ actor URLDocumentScraper {
 
             let bodyText = try document.body()?.text().trimmingCharacters(in: .whitespacesAndNewlines)
             let canonicalURL = try canonicalURL(in: document, fallbackURL: url)
+            let scrapedImageURLs = try imageCandidates(in: document, baseURL: canonicalURL ?? url)
 
             return ScrapedDocument(
                 title: scrapedTitle.flatMap(clean),
                 description: scrapedDescription.flatMap(clean),
-                imageURL: scrapedImageURL,
+                imageURL: firstNonEmpty(scrapedImageURL, scrapedImageURLs.first),
+                imageURLs: scrapedImageURLs,
                 bodyText: bodyText.flatMap(cleanBody),
                 canonicalURL: canonicalURL
             )
@@ -98,6 +100,47 @@ actor URLDocumentScraper {
             TextUtils.decodeHTMLEntities(text).trimmingCharacters(in: .whitespacesAndNewlines),
             maxLength: 1200
         )
+    }
+
+    private func imageCandidates(in document: Document, baseURL: URL) throws -> [String] {
+        var resolvedURLs: [String] = []
+        var seen = Set<String>()
+
+        try appendImageCandidates(from: document.select("meta[property=og:image]"), attribute: "content", baseURL: baseURL, into: &resolvedURLs, seen: &seen)
+        try appendImageCandidates(from: document.select("meta[name=twitter:image]"), attribute: "content", baseURL: baseURL, into: &resolvedURLs, seen: &seen)
+        try appendImageCandidates(from: document.select("article img[src]"), attribute: "src", baseURL: baseURL, into: &resolvedURLs, seen: &seen)
+        try appendImageCandidates(from: document.select("main img[src]"), attribute: "src", baseURL: baseURL, into: &resolvedURLs, seen: &seen)
+        try appendImageCandidates(from: document.select("img[src]"), attribute: "src", baseURL: baseURL, into: &resolvedURLs, seen: &seen)
+
+        return Array(resolvedURLs.prefix(6))
+    }
+
+    private func appendImageCandidates(
+        from elements: Elements,
+        attribute: String,
+        baseURL: URL,
+        into resolvedURLs: inout [String],
+        seen: inout Set<String>
+    ) throws {
+        for element in elements.array() {
+            let rawValue = try element.attr(attribute).trimmingCharacters(in: .whitespacesAndNewlines)
+            guard let resolvedURL = normalizedImageURL(from: rawValue, baseURL: baseURL) else { continue }
+            if seen.insert(resolvedURL.absoluteString).inserted {
+                resolvedURLs.append(resolvedURL.absoluteString)
+            }
+        }
+    }
+
+    private func normalizedImageURL(from rawValue: String, baseURL: URL) -> URL? {
+        guard !rawValue.isEmpty, !rawValue.lowercased().hasPrefix("data:") else { return nil }
+
+        let resolvedURL = URL(string: rawValue, relativeTo: baseURL)?.absoluteURL
+        guard let resolvedURL else { return nil }
+
+        let scheme = resolvedURL.scheme?.lowercased()
+        guard scheme == "http" || scheme == "https" else { return nil }
+
+        return resolvedURL
     }
 
     private func firstNonEmpty(_ values: String?...) -> String? {

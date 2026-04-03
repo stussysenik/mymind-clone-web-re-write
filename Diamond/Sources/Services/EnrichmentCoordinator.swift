@@ -95,5 +95,6 @@ final class EnrichmentCoordinator {
         card.metadata.scrapedTitle = result.scrapedTitle
         card.metadata.scrapedDescription = result.scrapedDescription
         card.metadata.scrapedImageUrl = result.imageURL
+        card.metadata.images = result.imageURLs.isEmpty ? nil : result.imageURLs
     }
 }

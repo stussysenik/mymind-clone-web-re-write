@@ -10,6 +10,7 @@ struct EnrichmentResult: Sendable {
     let tags: [String]
     let embedding: [Float]
     let imageURL: String?
+    let imageURLs: [String]
     let scrapedTitle: String?
     let scrapedDescription: String?
 }
