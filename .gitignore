@@ -1,0 +1,16 @@
+.DS_Store
+.env.local
+
+Diamond/.build/
+Diamond/Diamond.xcodeproj/
+Diamond/build/
+Diamond/TestResults/
+Diamond/maestro-results/
+Diamond/DerivedData/
+
+node_modules/
+playwright-report/
+test-results/
+cypress/screenshots/
+cypress/videos/
+

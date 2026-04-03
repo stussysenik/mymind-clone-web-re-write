@@ -1,0 +1,7 @@
+appId: com.s3nik.Diamond
+---
+- launchApp
+- assertVisible: "Diamond"
+- tapOn:
+    point: "90%,95%"
+- assertVisible: "Settings"

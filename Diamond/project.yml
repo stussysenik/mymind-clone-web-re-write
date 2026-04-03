@@ -1,0 +1,94 @@
+name: Diamond
+
+options:
+  bundleIdPrefix: com.s3nik
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  defaultConfig: Debug
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+    GENERATE_INFOPLIST_FILE: YES
+    TARGETED_DEVICE_FAMILY: "1,2"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    SUPPORTS_MACCATALYST: NO
+    SWIFT_STRICT_CONCURRENCY: complete
+    CODE_SIGN_STYLE: Automatic
+
+packages:
+  SwiftSoup:
+    url: https://github.com/scinfu/SwiftSoup.git
+    from: 2.13.4
+
+targets:
+  Diamond:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Sources
+    dependencies:
+      - package: SwiftSoup
+    settings:
+      base:
+        PRODUCT_NAME: Diamond
+        PRODUCT_MODULE_NAME: Diamond
+        PRODUCT_BUNDLE_IDENTIFIER: com.s3nik.Diamond
+        INFOPLIST_KEY_CFBundleDisplayName: Diamond
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIRequiresFullScreen: NO
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+
+  DiamondTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Tests/DiamondTests
+    dependencies:
+      - target: Diamond
+    settings:
+      base:
+        PRODUCT_NAME: $(TARGET_NAME)
+        PRODUCT_MODULE_NAME: DiamondTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.s3nik.DiamondTests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Diamond.app/Diamond
+        BUNDLE_LOADER: $(TEST_HOST)
+
+  DiamondUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: UITests
+    dependencies:
+      - target: Diamond
+    settings:
+      base:
+        PRODUCT_NAME: $(TARGET_NAME)
+        PRODUCT_MODULE_NAME: DiamondUITests
+        PRODUCT_BUNDLE_IDENTIFIER: com.s3nik.DiamondUITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Diamond
+        BUNDLE_LOADER: ""
+        TEST_HOST: ""
+
+schemes:
+  Diamond:
+    build:
+      targets:
+        Diamond: all
+        DiamondTests: [test]
+        DiamondUITests: [test]
+    test:
+      gatherCoverageData: false
+      targets:
+        - name: DiamondTests
+        - name: DiamondUITests
