@@ -8,6 +8,7 @@ final class DiamondUITests: XCTestCase {
         app = XCUIApplication()
         app.launchArguments.append("--ui-testing")
         app.launchEnvironment["DIAMOND_IN_MEMORY_STORE"] = "1"
+        app.launchEnvironment["DIAMOND_UI_TEST_SEED"] = "1"
         app.launch()
     }
 
@@ -20,5 +21,11 @@ final class DiamondUITests: XCTestCase {
         let home = HomeScreen(app: app)
         let settings = home.openSettings()
         settings.assertLoaded()
+    }
+
+    func testCanOpenSeededCardDetail() {
+        let home = HomeScreen(app: app)
+        let detail = home.openSeededPrimaryCard()
+        detail.assertLoaded()
     }
 }

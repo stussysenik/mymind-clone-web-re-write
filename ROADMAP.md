@@ -29,6 +29,7 @@ Remaining:
 - replace placeholder tabs
 - build real settings UX around model management
 - wire archive, trash, spaces, serendipity, and graph
+- ship card detail with engagement tracking and related-card retrieval
 
 Status: partially in place
 
@@ -47,4 +48,3 @@ Status: being wired now
 - model asset loading verified
 - documentation complete
 - review checkpoint tag created
-

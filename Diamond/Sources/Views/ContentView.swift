@@ -68,6 +68,9 @@ struct ContentView: View {
                 #endif
             }
         }
+        .task {
+            try? DevelopmentSeedService.installIfNeeded(modelContext: modelContext)
+        }
         .task(id: processingFingerprint) {
             await enrichmentCoordinator.processQueuedCards(processingCards, modelContext: modelContext)
         }

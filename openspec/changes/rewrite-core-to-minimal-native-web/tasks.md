@@ -187,6 +187,7 @@ Ordered by dependency. Each task is independently verifiable. Tasks within the s
 - Similar cards section (powered by on-device search)
 - Shared element transition from grid (using `.matchedGeometryEffect` or Metal Flip)
 - **Verify**: Detail opens with smooth transition, edits save, re-enrich triggers pipeline, accessCount increments on each open
+  Status: partially implemented with native detail navigation, inline title/tag editing, access tracking, re-enrich queueing, and heuristic related-card ranking; shared-element motion and full vector-search-backed retrieval are still pending.
 
 ### T17: Build AnalyzingIndicator
 - Processing indicator with rotating gradient ring (SwiftUI `AngularGradient` + `rotationEffect`)

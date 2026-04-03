@@ -30,6 +30,7 @@ The current codebase already includes:
 - masonry layout computation
 - semantic clustering
 - local capture flow for URL and note input
+- card detail with access tracking, inline title/tag editing, and related-card ranking
 - automatic queued-card enrichment
 - model backend preference plumbing for Apple fallback, Core ML, and Gemma-ready assets
 
@@ -44,6 +45,7 @@ What is real today:
 - OpenSpec validation passes
 - the app package can be compiled as a native target
 - a generated Xcode project and native smoke-test harness are included
+- deterministic seeded UI automation covers home, settings, and card-detail navigation
 
 What is still incomplete:
 
@@ -144,4 +146,3 @@ Before I hand this to you for human review, I’m treating these as mandatory:
 4. Xcode project generation via `xcodegen`
 5. Flowdeck detection of the generated project
 6. Native smoke automation through XCTest and Maestro
-

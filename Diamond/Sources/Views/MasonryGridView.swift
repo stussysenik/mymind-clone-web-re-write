@@ -9,7 +9,13 @@ struct MasonryGridView: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             ForEach(entries) { entry in
-                CardTileView(card: entry.card, layout: entry.layout)
+                NavigationLink {
+                    CardDetailView(card: entry.card)
+                } label: {
+                    CardTileView(card: entry.card, layout: entry.layout)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("card-\(entry.card.id.uuidString)")
                     .frame(
                         width: entry.layout.frame.width,
                         height: entry.layout.frame.height,
