@@ -143,6 +143,7 @@ If a web preview, docs surface, or embedded web console is added later, Playwrig
 - [VISION.md](./VISION.md)
 - [TECHSTACK.md](./TECHSTACK.md)
 - [ROADMAP.md](./ROADMAP.md)
+- [Worklog: 2026-04-03](./docs/WORKLOG-2026-04-03.md)
 
 ## Review Gates
 
