@@ -59,9 +59,17 @@ What is still incomplete:
 
 ## Current UI
 
-Home feed on the dedicated automation simulator after the latest media-density pass:
+Current simulator snapshots from the dedicated automation device after the latest native review pass:
 
 ![Diamond home feed](docs/screenshots/home-iphone-16-pro.png)
+
+Card detail:
+
+![Diamond card detail](docs/screenshots/detail-iphone-16-pro.png)
+
+Settings:
+
+![Diamond settings](docs/screenshots/settings-iphone-16-pro.png)
 
 ## Repository Layout
 
